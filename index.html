@@ -1,28 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <!-- Primary Meta Tags -->
   <title>Priyadharshini K. | Python Full Stack Developer | Tech Blogger</title>
-
   <meta name="title" content="Priyadharshini K. | Python Full Stack Developer & Tech Blogger">
-
   <meta name="description"
-    content="Priyadharshini K. is a Python Full Stack Developer, Freelance Web Developer and Tech Blogger sharing knowledge about Python programming, web development and technology.">
-
+    content="Priyadharshini K. is a Python Full Stack Developer, K priydharshini, Freelance Web Developer and Tech Blogger sharing knowledge about Python programming, web development and technology.">
   <meta name="author" content="Priyadharshini K.">
-
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Priyadharshini - Freelance Full Stack Python Developer">
-  <meta property="og:description"
-    content="Custom web applications, robust Python APIs, and modern responsive frontend solutions.">
-  <meta property="og:image"
-    content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:description" content="Custom web applications, robust Python APIs, and modern responsive frontend solutions.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -62,45 +56,164 @@
   <!-- Google Fonts & Lucide Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    .heading-font {
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
+    body { font-family: 'Inter', sans-serif; }
+    .heading-font { font-family: 'Space Grotesk', sans-serif; }
     .gradient-glow {
       background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.12), transparent 70%);
     }
-
     .glass-card {
       background: rgba(17, 24, 39, 0.7);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
-
     .glass-card:hover {
       border-color: rgba(34, 197, 94, 0.35);
+      box-shadow: 0 12px 35px -10px rgba(34, 197, 94, 0.12);
     }
-
     .text-gradient {
-      background: linear-gradient(135deg, #4ade80 0%, #06b6d4 100%);
+      background: linear-gradient(135deg, #4ade80 0%, #06b6d4 50%, #4ade80 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5s linear infinite;
+    }
+    .text-gradient-purple {
+      background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #a78bfa 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s linear infinite;
     }
 
-    .text-gradient-purple {
-      background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    @keyframes gradientFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes blobDrift1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    @keyframes blobDrift2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-35px, 25px) scale(1.1); }
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-blob-1 {
+      animation: blobDrift1 12s ease-in-out infinite;
+    }
+
+    .animate-blob-2 {
+      animation: blobDrift2 15s ease-in-out infinite;
+    }
+
+    .animate-spin-ring {
+      animation: spinRing 8s linear infinite;
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background-color: #4ade80;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCaret 0.9s step-end infinite;
+    }
+
+    /* Button Shine Sweep */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shine:hover::after {
+      left: 140%;
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.1s; }
+    .hero-delay-2 { animation-delay: 0.22s; }
+    .hero-delay-3 { animation-delay: 0.34s; }
+
+    /* Scroll Reveal Animations */
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 0;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal { transform: translateY(28px); }
+    .reveal-left { transform: translateX(-32px); }
+    .reveal-right { transform: translateX(32px); }
+
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Skill Progress Bar Fill */
+    .skill-bar-fill {
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-enter, .reveal, .reveal-left, .reveal-right, .animate-float, .animate-blob-1, .animate-blob-2, .animate-spin-ring {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .text-gradient, .text-gradient-purple, .typing-caret {
+        animation: none !important;
+      }
     }
   </style>
 
@@ -124,18 +237,23 @@
   </script>
 </head>
 
-<body class="bg-dark-900 text-slate-100 min-h-screen relative selection:bg-brand-500 selection:text-black">
+<body class="bg-dark-900 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-black">
+  
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-brand-400 via-accent-cyan to-accent-purple z-[60] transition-all duration-75"></div>
 
-  <div class="fixed inset-0 pointer-events-none gradient-glow z-0"></div>
+  <div class="fixed inset-0 pointer-events-none gradient-glow z-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl animate-blob-1"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 bg-accent-purple/10 rounded-full blur-3xl animate-blob-2"></div>
+  </div>
 
   <!-- NAVIGATION BAR -->
   <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80 bg-dark-900/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-
+      
       <!-- Brand Logo -->
       <a href="#home" class="flex items-center gap-3 group">
-        <div
-          class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-500 to-accent-cyan p-[2px] transition transform group-hover:scale-105">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-500 to-accent-cyan p-[2px] transition transform group-hover:scale-105">
           <div class="w-full h-full bg-dark-900 rounded-[10px] flex items-center justify-center">
             <span class="heading-font font-bold text-xl text-brand-400">P</span>
           </div>
@@ -160,14 +278,13 @@
 
       <!-- CTA Buttons -->
       <div class="hidden sm:flex items-center gap-3">
-        <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project"
-          target="_blank"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 text-sm font-semibold transition">
+        <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" 
+           target="_blank" 
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 text-sm font-semibold transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>WhatsApp</span>
         </a>
-        <a href="#contact"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-cyan text-dark-900 font-bold text-sm shadow-lg shadow-brand-500/20 hover:scale-[1.02] transition">
+        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-cyan text-dark-900 font-bold text-sm shadow-lg shadow-brand-500/20 hover:scale-[1.02] transition">
           <span>Get in Touch</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -187,11 +304,8 @@
       <a href="#projects" class="block text-slate-300 hover:text-brand-400 font-medium py-1">Featured Projects</a>
       <a href="#about" class="block text-slate-300 hover:text-brand-400 font-medium py-1">About Priyadharshini</a>
       <div class="pt-4 flex flex-col gap-3">
-        <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio"
-          class="w-full text-center py-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-xl font-semibold">Chat
-          on WhatsApp</a>
-        <a href="#contact" class="w-full text-center py-2.5 bg-brand-500 text-dark-900 rounded-xl font-bold">Contact
-          Me</a>
+        <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio" class="w-full text-center py-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-xl font-semibold">Chat on WhatsApp</a>
+        <a href="#contact" class="w-full text-center py-2.5 bg-brand-500 text-dark-900 rounded-xl font-bold">Contact Me</a>
       </div>
     </div>
   </header>
@@ -200,156 +314,125 @@
   <section id="home" class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
+        
         <!-- Hero Text -->
         <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
-
+          
           <!-- Availability Badge -->
-          <div
-            class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-brand-500/30 text-xs sm:text-sm font-medium text-slate-300">
+          <div class="hero-enter inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-brand-500/30 text-xs sm:text-sm font-medium text-slate-300">
             <span class="flex h-2 w-2 rounded-full bg-brand-400 animate-pulse"></span>
             <span>Available for Freelance Projects & Development Contracts</span>
           </div>
 
-          <h1 class="heading-font text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
-            I build <span class="text-gradient">modern web applications</span> & robust <span
-              class="text-gradient-purple">Python systems</span>.
+          <h1 class="hero-enter hero-delay-1 heading-font text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+            I build <span class="text-gradient" id="typingPhrase">modern web applications</span><span class="typing-caret"></span><br class="hidden sm:inline"> with <span class="text-gradient-purple">Python &amp; React</span>.
           </h1>
 
-          <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Vanakkam! I'm <strong class="text-slate-100 font-semibold">Priyadharshini</strong> (B.Sc IT), a full-stack
-            developer helping startups, businesses, and entrepreneurs turn ideas into reliable, secure, and
-            lightning-fast software.
+          <p class="hero-enter hero-delay-2 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Vanakkam! I'm <strong class="text-slate-100 font-semibold">Priyadharshini</strong> (B.Sc IT), a full-stack developer helping startups, businesses, and entrepreneurs turn ideas into reliable, secure, and lightning-fast software.
           </p>
 
           <!-- Core Value Metrics -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-2 pb-2 max-w-lg mx-auto lg:mx-0">
-            <div class="p-4 rounded-2xl glass-card text-center border-slate-800">
+          <div class="hero-enter hero-delay-2 grid grid-cols-3 gap-3 sm:gap-6 pt-2 pb-2 max-w-lg mx-auto lg:mx-0">
+            <div class="p-4 rounded-2xl glass-card text-center border-slate-800 hover:-translate-y-1">
               <span class="heading-font text-2xl sm:text-3xl font-bold text-brand-400 block">Clean</span>
               <span class="text-xs text-slate-400 font-medium">PEP 8 Python</span>
             </div>
-            <div class="p-4 rounded-2xl glass-card text-center border-slate-800">
+            <div class="p-4 rounded-2xl glass-card text-center border-slate-800 hover:-translate-y-1">
               <span class="heading-font text-2xl sm:text-3xl font-bold text-accent-cyan block">Fast</span>
               <span class="text-xs text-slate-400 font-medium">REST APIs & UI</span>
             </div>
-            <div class="p-4 rounded-2xl glass-card text-center border-slate-800">
+            <div class="p-4 rounded-2xl glass-card text-center border-slate-800 hover:-translate-y-1">
               <span class="heading-font text-2xl sm:text-3xl font-bold text-accent-purple block">100%</span>
               <span class="text-xs text-slate-400 font-medium">Direct Support</span>
             </div>
           </div>
 
           <!-- CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a href="#contact"
-              class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 via-emerald-400 to-accent-cyan text-dark-900 font-bold text-base shadow-xl shadow-brand-500/25 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+          <div class="hero-enter hero-delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#contact" class="btn-shine w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 via-emerald-400 to-accent-cyan text-dark-900 font-bold text-base shadow-xl shadow-brand-500/25 hover:-translate-y-0.5 hover:shadow-brand-500/40 transition flex items-center justify-center gap-2">
               <i data-lucide="sparkles" class="w-5 h-5 text-dark-900"></i>
               <span>Hire Me for a Project</span>
             </a>
-
-            <a href="#projects"
-              class="w-full sm:w-auto px-7 py-4 rounded-xl glass-card hover:bg-slate-800 text-slate-200 font-semibold text-base transition flex items-center justify-center gap-2 border border-slate-700">
+            
+            <a href="#projects" class="w-full sm:w-auto px-7 py-4 rounded-xl glass-card hover:bg-slate-800 text-slate-200 font-semibold text-base transition flex items-center justify-center gap-2 border border-slate-700 hover:-translate-y-0.5">
               <i data-lucide="folder-code" class="w-5 h-5 text-brand-400"></i>
               <span>View Projects</span>
             </a>
           </div>
 
           <!-- Quick Skills Tag Bar -->
-          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-slate-400">
+          <div class="hero-enter hero-delay-3 pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-slate-400">
             <span class="font-semibold text-slate-500 uppercase tracking-wider mr-2">Core Stack:</span>
-            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300">Django &
-              FastAPI</span>
-            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300">React.js</span>
-            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300">Tailwind
-              CSS</span>
-            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300 hover:border-brand-500/50 transition">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300 hover:border-brand-500/50 transition">Django & FastAPI</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300 hover:border-brand-500/50 transition">React.js</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300 hover:border-brand-500/50 transition">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-800 border border-slate-700/60 text-slate-300 hover:border-brand-500/50 transition">PostgreSQL</span>
           </div>
 
         </div>
 
-        <!-- Terminal Card Showcase -->
-        <div class="lg:col-span-5 relative">
-          <div class="relative mx-auto max-w-md">
-            <div
-              class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 to-accent-purple rounded-3xl blur-2xl opacity-30">
-            </div>
+        <!-- Profile Photo Showcase (Compact) -->
+        <div class="lg:col-span-5 relative hero-enter hero-delay-2">
+          <div class="relative mx-auto max-w-[350px] animate-float">
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 via-accent-cyan to-accent-purple rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
 
-            <div class="relative rounded-3xl glass-card p-6 border border-slate-700/80 shadow-2xl">
+            <div class="relative rounded-3xl glass-card p-6 border border-slate-700/80 shadow-2xl space-y-5 group text-center">
+              
+              <!-- Compact Circular Photo with Animated Spinning Ring -->
+              <div class="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto">
+                <!-- Spinning Gradient Border Ring -->
+                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-400 via-accent-cyan to-accent-purple animate-spin-ring"></div>
+                
+                <div class="relative w-full h-full rounded-full p-[3px]">
+                  <div class="w-full h-full rounded-full overflow-hidden bg-dark-900 border-4 border-dark-900">
+                    <img 
+                      src="my-photo.png" 
+                      alt="Priyadharshini - Full Stack Python Developer" 
+                      class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-110"
+                      onerror="this.style.display='none'; document.getElementById('photoPlaceholder').classList.remove('hidden');"
+                    >
 
-              <div class="flex items-center gap-4 border-b border-slate-800 pb-5">
-                <div class="relative">
-                  <div
-                    class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-400 via-accent-cyan to-accent-purple p-0.5">
-                    <div
-                      class="w-full h-full bg-dark-800 rounded-[14px] flex items-center justify-center overflow-hidden">
-                      <span
-                        class="heading-font font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-cyan">PD</span>
+                    <!-- Shown automatically until my-photo.jpg is added to the folder -->
+                    <div id="photoPlaceholder" class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-dark-800 via-dark-900 to-slate-900">
+                      <i data-lucide="user" class="w-10 h-10 text-brand-400 mb-1.5"></i>
+                      <p class="text-[11px] font-bold text-white">Add Photo</p>
+                      <p class="text-[10px] text-slate-400 leading-tight mt-0.5">
+                        <code class="text-brand-400 font-mono">my-photo.jpg</code>
+                      </p>
                     </div>
                   </div>
-                  <span
-                    class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-dark-900 rounded-full"></span>
                 </div>
 
-                <div>
-                  <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                    Priyadharshini
-                    <i data-lucide="badge-check" class="w-5 h-5 text-accent-cyan"></i>
-                  </h3>
-                  <p class="text-xs text-slate-400">B.Sc Information Technology</p>
-                  <p class="text-xs text-brand-400 font-medium">Full Stack Python Developer</p>
-                </div>
+                <!-- Online Status Dot -->
+                <span class="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 border-4 border-dark-900 rounded-full animate-pulse" title="Available for Freelance"></span>
               </div>
 
-              <!-- Terminal Code -->
-              <div
-                class="mt-5 rounded-xl bg-dark-900/90 p-4 border border-slate-800 font-mono text-xs text-slate-300 space-y-1.5 shadow-inner">
-                <div
-                  class="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-                  <span class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
-                    <span class="ml-1 text-slate-400 font-sans">developer_profile.py</span>
-                  </span>
-                  <span>UTF-8</span>
-                </div>
-                <div class="pt-2">
-                  <span class="text-accent-purple font-semibold">class</span> <span
-                    class="text-accent-cyan font-bold">FreelanceEngineer</span>:
-                </div>
-                <div class="pl-4">
-                  <span class="text-slate-400">developer</span> = <span class="text-emerald-400">"Priyadharshini"</span>
-                </div>
-                <div class="pl-4">
-                  <span class="text-slate-400">education</span> = <span class="text-emerald-400">"B.Sc Information
-                    Tech"</span>
-                </div>
-                <div class="pl-4">
-                  <span class="text-slate-400">tech_stack</span> = [<span class="text-emerald-400">"Python"</span>,
-                  <span class="text-emerald-400">"Django"</span>, <span class="text-emerald-400">"React"</span>, <span
-                    class="text-emerald-400">"PostgreSQL"</span>]
-                </div>
-                <div class="pl-4">
-                  <span class="text-slate-400">focus</span> = <span class="text-amber-300">"High-performance & reliable
-                    code"</span>
-                </div>
-                <div class="pl-4 pt-1">
-                  <span class="text-accent-purple">def</span> <span
-                    class="text-brand-400 font-semibold">get_in_touch</span>(self):
-                </div>
-                <div class="pl-8 text-emerald-400">
-                  return <span class="text-cyan-300">"priyakalithas2007@gmail.com"</span>
-                </div>
+              <!-- Name & Title -->
+              <div class="space-y-1.5">
+                <h3 class="text-xl font-bold text-white flex items-center justify-center gap-1.5">
+                  Priyadharshini
+                  <i data-lucide="badge-check" class="w-5 h-5 text-accent-cyan"></i>
+                </h3>
+                <p class="text-xs text-slate-300">B.Sc Information Technology</p>
+                <p class="text-xs text-brand-400 font-semibold">Full Stack Python Developer</p>
               </div>
 
-              <div
-                class="mt-5 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-between">
+              <!-- Quick Highlight Badges -->
+              <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+                <span class="px-2.5 py-1 rounded-full bg-dark-800/90 border border-slate-700 text-slate-300">Python &amp; Django</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-800/90 border border-slate-700 text-slate-300">FastAPI</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-800/90 border border-slate-700 text-slate-300">React.js</span>
+              </div>
+
+              <!-- Quick Action Bar -->
+              <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-between text-left">
                 <div class="flex items-center gap-2">
-                  <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-                  <span class="text-xs font-semibold text-emerald-300">Ready for new projects & contracts</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span class="text-xs font-semibold text-emerald-300">Open for projects</span>
                 </div>
-                <a href="#contact"
-                  class="text-xs text-white bg-emerald-600 hover:bg-emerald-500 px-3 py-1 rounded-lg font-bold transition">Contact</a>
+                <a href="#contact" class="btn-shine text-xs text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 rounded-lg font-bold transition">Contact</a>
               </div>
 
             </div>
@@ -363,103 +446,80 @@
   <!-- SERVICES SECTION -->
   <section id="services" class="py-20 bg-dark-900/60 border-t border-slate-800/60 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-        <span
-          class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
+      
+      <div class="reveal text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
           Services
         </span>
         <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-white">
           What I Can Build For You
         </h2>
         <p class="text-slate-400 text-base sm:text-lg">
-          From full stack responsive web applications to high-speed backend APIs, every solution is built for stability,
-          speed, and real business growth.
+          From full stack responsive web applications to high-speed backend APIs, every solution is built for stability, speed, and real business growth.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
+        
         <!-- Service 1 -->
-        <div
-          class="glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+        <div class="reveal reveal-delay-1 glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
           <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 mb-6 group-hover:bg-brand-500 group-hover:text-dark-900 transition">
+            <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 mb-6 group-hover:bg-brand-500 group-hover:text-dark-900 transition">
               <i data-lucide="layout" class="w-7 h-7"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Full Stack Web Applications</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-              Complete, end-to-end web applications with modern, intuitive user interfaces and bulletproof backend
-              architectures.
+              Complete, end-to-end web applications with modern, intuitive user interfaces and bulletproof backend architectures.
             </p>
             <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Customer
-                Portals & Admin Dashboards</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Responsive
-                UI across mobile & desktop</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Role-based
-                Access & Authentication</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Customer Portals & Admin Dashboards</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Responsive UI across mobile & desktop</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400"></i> Role-based Access & Authentication</li>
             </ul>
           </div>
-          <a href="#contact"
-            class="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1 group-hover:translate-x-1 transition">
+          <a href="#contact" class="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1 group-hover:translate-x-1 transition">
             Discuss Web App <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
 
         <!-- Service 2 -->
-        <div
-          class="glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group border-brand-500/30">
+        <div class="reveal reveal-delay-2 glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group border-brand-500/30">
           <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan mb-6 group-hover:bg-accent-cyan group-hover:text-dark-900 transition">
+            <div class="w-14 h-14 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan mb-6 group-hover:bg-accent-cyan group-hover:text-dark-900 transition">
               <i data-lucide="server" class="w-7 h-7"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Python Backend & RESTful APIs</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-              Lightning-fast, documented APIs built using FastAPI and Django REST framework designed to serve frontend
-              apps and mobile clients.
+              Lightning-fast, documented APIs built using FastAPI and Django REST framework designed to serve frontend apps and mobile clients.
             </p>
             <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i> FastAPI &
-                Django REST Framework</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i> Secure
-                JWT Tokens & Data Validation</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i>
-                Third-party API Integrations & Webhooks</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i> FastAPI & Django REST Framework</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i> Secure JWT Tokens & Data Validation</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-cyan"></i> Third-party API Integrations & Webhooks</li>
             </ul>
           </div>
-          <a href="#contact"
-            class="text-xs font-semibold text-accent-cyan hover:text-cyan-300 flex items-center gap-1 group-hover:translate-x-1 transition">
+          <a href="#contact" class="text-xs font-semibold text-accent-cyan hover:text-cyan-300 flex items-center gap-1 group-hover:translate-x-1 transition">
             Discuss Backend <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
 
         <!-- Service 3 -->
-        <div
-          class="glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+        <div class="reveal reveal-delay-3 glass-card p-8 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
           <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple mb-6 group-hover:bg-accent-purple group-hover:text-dark-900 transition">
+            <div class="w-14 h-14 rounded-2xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple mb-6 group-hover:bg-accent-purple group-hover:text-dark-900 transition">
               <i data-lucide="database" class="w-7 h-7"></i>
             </div>
             <h3 class="text-xl font-bold text-white mb-3">Database Design & Optimization</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-              Normalized relational database structures, complex queries, and efficient data modeling for optimal
-              performance and data integrity.
+              Normalized relational database structures, complex queries, and efficient data modeling for optimal performance and data integrity.
             </p>
             <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i>
-                PostgreSQL, MySQL & SQLite</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i>
-                SQLAlchemy & Django ORM</li>
-              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i> Query
-                Optimization & Indexing</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i> PostgreSQL, MySQL & SQLite</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i> SQLAlchemy & Django ORM</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent-purple"></i> Query Optimization & Indexing</li>
             </ul>
           </div>
-          <a href="#contact"
-            class="text-xs font-semibold text-accent-purple hover:text-purple-300 flex items-center gap-1 group-hover:translate-x-1 transition">
+          <a href="#contact" class="text-xs font-semibold text-accent-purple hover:text-purple-300 flex items-center gap-1 group-hover:translate-x-1 transition">
             Discuss Database <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -472,28 +532,25 @@
   <!-- SKILLS & TECHNICAL PROFICIENCY SECTION -->
   <section id="skills" class="py-20 bg-dark-900/90 border-t border-slate-800 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <span
-          class="text-xs font-bold text-accent-cyan tracking-widest uppercase bg-accent-cyan/10 px-3.5 py-1.5 rounded-full border border-accent-cyan/20">
+      
+      <div class="reveal text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-bold text-accent-cyan tracking-widest uppercase bg-accent-cyan/10 px-3.5 py-1.5 rounded-full border border-accent-cyan/20">
           Technical Arsenal
         </span>
         <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-white">
           Skills & Technologies I Specialize In
         </h2>
         <p class="text-slate-400 text-sm sm:text-base">
-          A well-rounded full-stack toolkit backed by strong computer science fundamentals and hands-on coding
-          experience.
+          A well-rounded full-stack toolkit backed by strong computer science fundamentals and hands-on coding experience.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
+        
         <!-- Category 1: Backend & Python -->
-        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
+        <div class="reveal reveal-delay-1 glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
           <div class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+            <div class="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
               <i data-lucide="cpu" class="w-5 h-5"></i>
             </div>
             <div>
@@ -508,7 +565,7 @@
                 <span class="text-brand-400">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-500 rounded-full" style="width: 95%"></div>
+                <div class="h-full bg-brand-500 rounded-full skill-bar-fill" data-width="95%"></div>
               </div>
             </div>
             <div>
@@ -517,7 +574,7 @@
                 <span class="text-brand-400">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-500 rounded-full" style="width: 88%"></div>
+                <div class="h-full bg-brand-500 rounded-full skill-bar-fill" data-width="88%"></div>
               </div>
             </div>
             <div>
@@ -526,7 +583,7 @@
                 <span class="text-brand-400">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-500 rounded-full" style="width: 85%"></div>
+                <div class="h-full bg-brand-500 rounded-full skill-bar-fill" data-width="85%"></div>
               </div>
             </div>
             <div>
@@ -535,17 +592,16 @@
                 <span class="text-brand-400">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-500 rounded-full" style="width: 92%"></div>
+                <div class="h-full bg-brand-500 rounded-full skill-bar-fill" data-width="92%"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Category 2: Frontend & UI -->
-        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
+        <div class="reveal reveal-delay-2 glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
           <div class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
+            <div class="w-10 h-10 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
               <i data-lucide="monitor" class="w-5 h-5"></i>
             </div>
             <div>
@@ -560,7 +616,7 @@
                 <span class="text-accent-cyan">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-cyan rounded-full" style="width: 95%"></div>
+                <div class="h-full bg-accent-cyan rounded-full skill-bar-fill" data-width="95%"></div>
               </div>
             </div>
             <div>
@@ -569,7 +625,7 @@
                 <span class="text-accent-cyan">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-cyan rounded-full" style="width: 88%"></div>
+                <div class="h-full bg-accent-cyan rounded-full skill-bar-fill" data-width="88%"></div>
               </div>
             </div>
             <div>
@@ -578,7 +634,7 @@
                 <span class="text-accent-cyan">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-cyan rounded-full" style="width: 82%"></div>
+                <div class="h-full bg-accent-cyan rounded-full skill-bar-fill" data-width="82%"></div>
               </div>
             </div>
             <div>
@@ -587,17 +643,16 @@
                 <span class="text-accent-cyan">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-cyan rounded-full" style="width: 92%"></div>
+                <div class="h-full bg-accent-cyan rounded-full skill-bar-fill" data-width="92%"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Category 3: Databases & ORM -->
-        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
+        <!-- Category 3: Databases & Storage -->
+        <div class="reveal reveal-delay-3 glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
           <div class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple">
+            <div class="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple">
               <i data-lucide="database" class="w-5 h-5"></i>
             </div>
             <div>
@@ -612,7 +667,7 @@
                 <span class="text-accent-purple">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-purple rounded-full" style="width: 88%"></div>
+                <div class="h-full bg-accent-purple rounded-full skill-bar-fill" data-width="88%"></div>
               </div>
             </div>
             <div>
@@ -621,7 +676,7 @@
                 <span class="text-accent-purple">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-purple rounded-full" style="width: 85%"></div>
+                <div class="h-full bg-accent-purple rounded-full skill-bar-fill" data-width="85%"></div>
               </div>
             </div>
             <div>
@@ -630,7 +685,7 @@
                 <span class="text-accent-purple">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-purple rounded-full" style="width: 92%"></div>
+                <div class="h-full bg-accent-purple rounded-full skill-bar-fill" data-width="92%"></div>
               </div>
             </div>
             <div>
@@ -639,17 +694,16 @@
                 <span class="text-accent-purple">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-accent-purple rounded-full" style="width: 84%"></div>
+                <div class="h-full bg-accent-purple rounded-full skill-bar-fill" data-width="84%"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Category 4: Tools & DevOps -->
-        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
+        <!-- Category 4: Tools & Deployment -->
+        <div class="reveal reveal-delay-4 glass-card p-6 rounded-2xl border border-slate-800 space-y-5">
           <div class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
               <i data-lucide="wrench" class="w-5 h-5"></i>
             </div>
             <div>
@@ -664,7 +718,7 @@
                 <span class="text-amber-400">Advanced</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-500 rounded-full" style="width: 90%"></div>
+                <div class="h-full bg-amber-500 rounded-full skill-bar-fill" data-width="90%"></div>
               </div>
             </div>
             <div>
@@ -673,7 +727,7 @@
                 <span class="text-amber-400">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-500 rounded-full" style="width: 88%"></div>
+                <div class="h-full bg-amber-500 rounded-full skill-bar-fill" data-width="88%"></div>
               </div>
             </div>
             <div>
@@ -682,7 +736,7 @@
                 <span class="text-amber-400">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-500 rounded-full" style="width: 80%"></div>
+                <div class="h-full bg-amber-500 rounded-full skill-bar-fill" data-width="80%"></div>
               </div>
             </div>
             <div>
@@ -691,7 +745,7 @@
                 <span class="text-amber-400">Proficient</span>
               </div>
               <div class="h-1.5 w-full bg-dark-800 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-500 rounded-full" style="width: 88%"></div>
+                <div class="h-full bg-amber-500 rounded-full skill-bar-fill" data-width="88%"></div>
               </div>
             </div>
           </div>
@@ -705,102 +759,84 @@
   <!-- WHY CHOOSE ME SECTION -->
   <section id="why-choose-me" class="py-20 bg-dark-900 border-t border-slate-800/80 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <span
-          class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
+      
+      <div class="reveal text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
           The Advantage
         </span>
         <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-white">
           Why Work With Me?
         </h2>
         <p class="text-slate-400 text-sm sm:text-base">
-          Choosing the right developer means less stress, clear communication, and software that actually works as
-          expected.
+          Choosing the right developer means less stress, clear communication, and software that actually works as expected.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
+        
         <!-- Reason 1 -->
-        <div class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-brand-500/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+        <div class="reveal reveal-delay-1 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-brand-500/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="message-square" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">Direct Developer Communication</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            No middle managers or agency confusion. You communicate directly with the engineer writing your code,
-            ensuring prompt updates and zero misinterpretation.
+            No middle managers or agency confusion. You communicate directly with the engineer writing your code, ensuring prompt updates and zero misinterpretation.
           </p>
         </div>
 
         <!-- Reason 2 -->
-        <div
-          class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-cyan/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
+        <div class="reveal reveal-delay-2 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-cyan/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="code-2" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">Clean & Documented Code</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            All code follows industry-standard Python PEP 8 conventions, structured folder patterns, and clear
-            documentation so your project is easy to maintain or scale later.
+            All code follows industry-standard Python PEP 8 conventions, structured folder patterns, and clear documentation so your project is easy to maintain or scale later.
           </p>
         </div>
 
         <!-- Reason 3 -->
-        <div
-          class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-purple/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple">
+        <div class="reveal reveal-delay-3 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-purple/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="graduation-cap" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">Strong B.Sc IT Foundation</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            My computer science and information technology background provides a deep understanding of data structures,
-            database design, networking, and system security.
+            My computer science and information technology background provides a deep understanding of data structures, database design, networking, and system security.
           </p>
         </div>
 
         <!-- Reason 4 -->
-        <div class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-brand-500/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
+        <div class="reveal reveal-delay-1 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-brand-500/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="clock" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">Commitment to Deadlines</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            I break every project into transparent milestones, providing regular progress demos so you always know
-            exactly where your project stands and when it will launch.
+            I break every project into transparent milestones, providing regular progress demos so you always know exactly where your project stands and when it will launch.
           </p>
         </div>
 
         <!-- Reason 5 -->
-        <div
-          class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-cyan/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
+        <div class="reveal reveal-delay-2 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-cyan/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="smartphone" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">100% Responsive & Mobile First</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Every screen is tested rigorously across phones, tablets, and large desktop monitors to guarantee a flawless
-            experience for all your users and customers.
+            Every screen is tested rigorously across phones, tablets, and large desktop monitors to guarantee a flawless experience for all your users and customers.
           </p>
         </div>
 
         <!-- Reason 6 -->
-        <div
-          class="glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-purple/40 transition">
-          <div
-            class="w-12 h-12 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple">
+        <div class="reveal reveal-delay-3 group glass-card p-7 rounded-2xl border border-slate-800 space-y-4 hover:border-accent-purple/40 hover:-translate-y-1.5 transition">
+          <div class="w-12 h-12 rounded-xl bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple group-hover:scale-110 group-hover:rotate-3 transition duration-300">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
           </div>
           <h4 class="text-lg font-bold text-white">Post-Launch Support</h4>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Work does not stop when code is delivered. I help you set up live hosting, configure domains, and provide
-            dedicated support to fix any launch hiccups.
+            Work does not stop when code is delivered. I help you set up live hosting, configure domains, and provide dedicated support to fix any launch hiccups.
           </p>
         </div>
 
@@ -812,11 +848,10 @@
   <!-- PROJECTS / PORTFOLIO SHOWCASE -->
   <section id="projects" class="py-24 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <span
-            class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
+          <span class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
             Selected Work
           </span>
           <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-white mt-3">
@@ -829,34 +864,22 @@
 
         <!-- Filter Buttons -->
         <div class="flex flex-wrap items-center gap-2" id="projectFilter">
-          <button data-filter="all"
-            class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-dark-900 transition">All
-            Projects</button>
-          <button data-filter="fullstack"
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Full
-            Stack</button>
-          <button data-filter="python"
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Python
-            & APIs</button>
-          <button data-filter="automation"
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Automation</button>
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-dark-900 transition">All Projects</button>
+          <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Full Stack</button>
+          <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Python & APIs</button>
+          <button data-filter="automation" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">Automation</button>
         </div>
       </div>
 
       <!-- Project Cards Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
-
+        
         <!-- Project 1 -->
-        <div
-          class="project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-brand-500/40 hover:-translate-y-1.5"
-          data-category="fullstack">
-          <div
-            class="h-48 bg-gradient-to-tr from-emerald-900/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="reveal reveal-delay-1 project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-brand-500/40 hover:-translate-y-1.5" data-category="fullstack">
+          <div class="h-48 bg-gradient-to-tr from-emerald-900/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-brand-500/10 blur-xl"></div>
             <div class="flex justify-between items-start z-10">
-              <span
-                class="px-3 py-1 rounded-full bg-dark-900/80 border border-brand-500/30 text-[11px] font-bold text-brand-400">Full
-                Stack Web App</span>
+              <span class="px-3 py-1 rounded-full bg-dark-900/80 border border-brand-500/30 text-[11px] font-bold text-brand-400">Full Stack Web App</span>
               <span class="text-xs text-slate-400 font-mono">v1.2 Live</span>
             </div>
             <div class="z-10">
@@ -864,23 +887,16 @@
               <p class="text-xs text-emerald-300">Inventory & Billing Management for Retail Stores</p>
             </div>
           </div>
-
+          
           <div class="p-6 space-y-4">
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Engineered a full-stack retail dashboard to manage stock levels, calculate GST invoices, and alert store
-              owners via WhatsApp when stock drops below threshold.
+              Engineered a full-stack retail dashboard to manage stock levels, calculate GST invoices, and alert store owners via WhatsApp when stock drops below threshold.
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Python
-                Django</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">PostgreSQL</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">React.js</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Tailwind
-                CSS</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Python Django</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">PostgreSQL</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">React.js</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Tailwind CSS</span>
             </div>
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
               <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
@@ -894,16 +910,11 @@
         </div>
 
         <!-- Project 2 -->
-        <div
-          class="project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-accent-cyan/40 hover:-translate-y-1.5"
-          data-category="automation">
-          <div
-            class="h-48 bg-gradient-to-tr from-cyan-950/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="reveal reveal-delay-2 project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-accent-cyan/40 hover:-translate-y-1.5" data-category="automation">
+          <div class="h-48 bg-gradient-to-tr from-cyan-950/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-accent-cyan/10 blur-xl"></div>
             <div class="flex justify-between items-start z-10">
-              <span
-                class="px-3 py-1 rounded-full bg-dark-900/80 border border-accent-cyan/30 text-[11px] font-bold text-accent-cyan">Automation
-                Bot</span>
+              <span class="px-3 py-1 rounded-full bg-dark-900/80 border border-accent-cyan/30 text-[11px] font-bold text-accent-cyan">Automation Bot</span>
               <span class="text-xs text-slate-400 font-mono">Python Script</span>
             </div>
             <div class="z-10">
@@ -911,22 +922,16 @@
               <p class="text-xs text-cyan-300">Automated Google Maps Scraper & Lead Delivery</p>
             </div>
           </div>
-
+          
           <div class="p-6 space-y-4">
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Python automated pipeline that extracts verified local business leads (phone, rating, website status) and
-              populates clean Google Sheets automatically every day.
+              Python automated pipeline that extracts verified local business leads (phone, rating, website status) and populates clean Google Sheets automatically every day.
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Python</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Selenium</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Pandas</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Google
-                Sheets API</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Python</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Selenium</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Pandas</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Google Sheets API</span>
             </div>
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
               <span class="text-xs text-cyan-400 font-semibold flex items-center gap-1">
@@ -940,16 +945,11 @@
         </div>
 
         <!-- Project 3 -->
-        <div
-          class="project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-accent-purple/40 hover:-translate-y-1.5"
-          data-category="python">
-          <div
-            class="h-48 bg-gradient-to-tr from-purple-950/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="reveal reveal-delay-3 project-item glass-card rounded-3xl overflow-hidden border border-slate-800 transition duration-300 hover:border-accent-purple/40 hover:-translate-y-1.5" data-category="python">
+          <div class="h-48 bg-gradient-to-tr from-purple-950/60 to-dark-800 p-6 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-accent-purple/10 blur-xl"></div>
             <div class="flex justify-between items-start z-10">
-              <span
-                class="px-3 py-1 rounded-full bg-dark-900/80 border border-accent-purple/30 text-[11px] font-bold text-accent-purple">High-Speed
-                API</span>
+              <span class="px-3 py-1 rounded-full bg-dark-900/80 border border-accent-purple/30 text-[11px] font-bold text-accent-purple">High-Speed API</span>
               <span class="text-xs text-slate-400 font-mono">Async Microservice</span>
             </div>
             <div class="z-10">
@@ -957,22 +957,16 @@
               <p class="text-xs text-purple-300">FastAPI Payment Webhook Handler & Ledger</p>
             </div>
           </div>
-
+          
           <div class="p-6 space-y-4">
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Asynchronous REST API built with FastAPI that processes multi-channel payment webhooks, performs signature
-              validation, and updates accounting records instantly.
+              Asynchronous REST API built with FastAPI that processes multi-channel payment webhooks, performs signature validation, and updates accounting records instantly.
             </p>
             <div class="flex flex-wrap gap-1.5">
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">FastAPI</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">SQLAlchemy</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Redis
-                Cache</span>
-              <span
-                class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Docker</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">FastAPI</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">SQLAlchemy</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Redis Cache</span>
+              <span class="px-2 py-1 rounded bg-dark-800 text-[11px] font-medium text-slate-300 border border-slate-700/60">Docker</span>
             </div>
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
               <span class="text-xs text-purple-400 font-semibold flex items-center gap-1">
@@ -994,9 +988,9 @@
   <section id="about" class="py-24 relative bg-dark-900/60 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
+        
         <!-- Left Column -->
-        <div class="lg:col-span-5 space-y-6">
+        <div class="reveal-left lg:col-span-5 space-y-6">
           <div class="glass-card p-8 rounded-3xl border border-slate-700/80 space-y-6 relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-accent-purple/10 rounded-full blur-2xl"></div>
 
@@ -1017,23 +1011,19 @@
               <div class="space-y-3 text-xs sm:text-sm text-slate-300">
                 <div class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Core Academic Rigor:</strong> Strong background in Object-Oriented Programming (OOP),
-                    Relational Databases, and Operating Systems.</span>
+                  <span><strong>Core Academic Rigor:</strong> Strong background in Object-Oriented Programming (OOP), Relational Databases, and Operating Systems.</span>
                 </div>
                 <div class="flex items-start gap-3">
                   <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Modern Industry Tools:</strong> Focused on practical, production-ready frameworks rather
-                    than outdated theories.</span>
+                  <span><strong>Modern Industry Tools:</strong> Focused on practical, production-ready frameworks rather than outdated theories.</span>
                 </div>
               </div>
             </div>
 
-            <div
-              class="p-4 rounded-xl bg-dark-800/80 border border-slate-800 flex items-center justify-between text-xs">
+            <div class="p-4 rounded-xl bg-dark-800/80 border border-slate-800 flex items-center justify-between text-xs">
               <span class="text-slate-400">Location:</span>
               <span class="text-white font-semibold flex items-center gap-1">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-400"></i> Tamil Nadu, India (Open to Remote
-                Worldwide)
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-400"></i> Tamil Nadu, India (Open to Remote Worldwide)
               </span>
             </div>
 
@@ -1041,9 +1031,8 @@
         </div>
 
         <!-- Right Column -->
-        <div class="lg:col-span-7 space-y-6">
-          <span
-            class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
+        <div class="reveal-right reveal-delay-1 lg:col-span-7 space-y-6">
+          <span class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
             About The Developer
           </span>
           <h2 class="heading-font text-3xl sm:text-4xl font-extrabold text-white">
@@ -1051,26 +1040,21 @@
           </h2>
           <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p>
-              I am Priyadharshini, an independent full-stack developer with a B.Sc in Information Technology. My passion
-              lies in building software that is simple to use, fast, and technically sound under the hood.
+              I am Priyadharshini, an independent full-stack developer with a B.Sc in Information Technology. My passion lies in building software that is simple to use, fast, and technically sound under the hood.
             </p>
             <p>
-              Specializing in Python web ecosystems (Django & FastAPI) alongside modern React frontends, I enjoy taking
-              complex requirements and turning them into streamlined digital applications.
+              Specializing in Python web ecosystems (Django & FastAPI) alongside modern React frontends, I enjoy taking complex requirements and turning them into streamlined digital applications.
             </p>
             <p>
-              Whether you are an entrepreneur launching an MVP or an established business needing custom web portals, I
-              bring reliability, transparent communication, and genuine pride in the quality of my code.
+              Whether you are an entrepreneur launching an MVP or an established business needing custom web portals, I bring reliability, transparent communication, and genuine pride in the quality of my code.
             </p>
           </div>
 
           <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-3">
-            <a href="#contact"
-              class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-dark-900 font-bold text-xs uppercase tracking-wider transition">
+            <a href="#contact" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-dark-900 font-bold text-xs uppercase tracking-wider transition">
               Let's Connect
             </a>
-            <a href="https://wa.me/918825924787" target="_blank"
-              class="px-6 py-3 rounded-xl glass-card text-emerald-400 border border-emerald-500/30 font-bold text-xs uppercase tracking-wider hover:bg-emerald-500/10 transition">
+            <a href="https://wa.me/918825924787" target="_blank" class="px-6 py-3 rounded-xl glass-card text-emerald-400 border border-emerald-500/30 font-bold text-xs uppercase tracking-wider hover:bg-emerald-500/10 transition">
               Quick WhatsApp Chat
             </a>
           </div>
@@ -1084,47 +1068,39 @@
   <!-- CONTACT SECTION -->
   <section id="contact" class="py-24 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div
-        class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-12 border border-slate-700 shadow-2xl relative overflow-hidden">
-
+      
+      <div class="reveal max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-12 border border-slate-700 shadow-2xl relative overflow-hidden">
+        
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-
+          
           <div class="md:col-span-5 space-y-6">
-            <span
-              class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">
+            <span class="text-xs font-bold text-brand-400 tracking-widest uppercase bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">
               Get In Touch
             </span>
             <h3 class="heading-font text-3xl font-extrabold text-white">
               Have a project in mind? Let's talk!
             </h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Drop your requirement and I will get back to you with a free initial architecture plan and timeline
-              estimate.
+              Drop your requirement and I will get back to you with a free initial architecture plan and timeline estimate.
             </p>
 
             <div class="space-y-4 pt-4 text-xs sm:text-sm">
-              <a href="mailto:priyakalithas2007@gmail.com"
-                class="flex items-center gap-3 text-slate-300 hover:text-white transition">
-                <div
-                  class="w-9 h-9 rounded-xl bg-dark-800 border border-slate-700 flex items-center justify-center text-brand-400">
+              <a href="mailto:priyakalithas2007@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-white transition">
+                <div class="w-9 h-9 rounded-xl bg-dark-800 border border-slate-700 flex items-center justify-center text-brand-400">
                   <i data-lucide="mail" class="w-4 h-4"></i>
                 </div>
                 <span>priyakalithas2007@gmail.com</span>
               </a>
 
-              <a href="https://wa.me/918825924787" target="_blank"
-                class="flex items-center gap-3 text-emerald-400 hover:text-emerald-300 transition">
-                <div
-                  class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <a href="https://wa.me/918825924787" target="_blank" class="flex items-center gap-3 text-emerald-400 hover:text-emerald-300 transition">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                   <i data-lucide="message-square" class="w-4 h-4"></i>
                 </div>
                 <span>+91 88259 24787 (WhatsApp / Call)</span>
               </a>
 
               <div class="flex items-center gap-3 text-slate-400">
-                <div
-                  class="w-9 h-9 rounded-xl bg-dark-800 border border-slate-700 flex items-center justify-center text-accent-cyan">
+                <div class="w-9 h-9 rounded-xl bg-dark-800 border border-slate-700 flex items-center justify-center text-accent-cyan">
                   <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </div>
                 <span>Tamil Nadu, India</span>
@@ -1132,14 +1108,10 @@
             </div>
 
             <div class="pt-6 border-t border-slate-800 flex items-center gap-3">
-              <a href="https://github.com" target="_blank"
-                class="p-2.5 rounded-xl bg-dark-800 border border-slate-700 text-slate-400 hover:text-white transition"
-                aria-label="GitHub">
+              <a href="https://github.com" target="_blank" class="p-2.5 rounded-xl bg-dark-800 border border-slate-700 text-slate-400 hover:text-white transition" aria-label="GitHub">
                 <i data-lucide="github" class="w-4 h-4"></i>
               </a>
-              <a href="https://linkedin.com" target="_blank"
-                class="p-2.5 rounded-xl bg-dark-800 border border-slate-700 text-slate-400 hover:text-white transition"
-                aria-label="LinkedIn">
+              <a href="https://linkedin.com" target="_blank" class="p-2.5 rounded-xl bg-dark-800 border border-slate-700 text-slate-400 hover:text-white transition" aria-label="LinkedIn">
                 <i data-lucide="linkedin" class="w-4 h-4"></i>
               </a>
             </div>
@@ -1151,32 +1123,26 @@
             <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name / Business Name *</label>
-                <input type="text" id="clientName" required placeholder="e.g. Vignesh / Anandha Stores"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
+                <input type="text" id="clientName" required placeholder="e.g. Vignesh / Anandha Stores" class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address *</label>
-                  <input type="email" id="clientEmail" required placeholder="you@company.com"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
+                  <input type="email" id="clientEmail" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
-                  <input type="tel" id="clientPhone" required placeholder="+91 98765 XXXXX"
-                    class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
+                  <input type="tel" id="clientPhone" required placeholder="+91 98765 XXXXX" class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm text-white placeholder-slate-500 outline-none transition">
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1.5">Project Scope / Details *</label>
-                <textarea id="clientMessage" rows="4" required
-                  placeholder="Tell me about what you want to build (e.g. 'I need a full stack customer portal' or 'FastAPI backend for a mobile app')"
-                  class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 text-sm text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
+                <textarea id="clientMessage" rows="4" required placeholder="Tell me about what you want to build (e.g. 'I need a full stack customer portal' or 'FastAPI backend for a mobile app')" class="w-full px-4 py-3 rounded-xl bg-dark-800/90 border border-slate-700 focus:border-brand-500 text-sm text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
               </div>
 
-              <button type="submit"
-                class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-accent-cyan text-dark-900 font-bold text-sm shadow-xl shadow-brand-500/20 hover:scale-[1.01] transition flex items-center justify-center gap-2">
+              <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-accent-cyan text-dark-900 font-bold text-sm shadow-xl shadow-brand-500/20 hover:scale-[1.01] transition flex items-center justify-center gap-2">
                 <i data-lucide="send" class="w-4 h-4"></i>
                 <span>Submit & Connect on WhatsApp</span>
               </button>
@@ -1186,8 +1152,7 @@
               </p>
             </form>
 
-            <div id="formSuccessAlert"
-              class="hidden mt-4 p-4 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-3">
+            <div id="formSuccessAlert" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-3">
               <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
               <span>Thank you! Redirecting to WhatsApp to send message directly...</span>
             </div>
@@ -1222,13 +1187,12 @@
   </footer>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project"
-    target="_blank"
-    class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 text-dark-900 flex items-center justify-center shadow-2xl shadow-emerald-500/50 hover:scale-110 transition-all duration-300 group"
-    aria-label="Direct WhatsApp Chat">
+  <a href="https://wa.me/918825924787?text=Hi%20Priyadharshini,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" 
+     target="_blank" 
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 text-dark-900 flex items-center justify-center shadow-2xl shadow-emerald-500/50 hover:scale-110 transition-all duration-300 group"
+     aria-label="Direct WhatsApp Chat">
     <i data-lucide="message-circle" class="w-7 h-7 fill-dark-900"></i>
-    <span
-      class="absolute right-16 bg-dark-900 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/30 whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
+    <span class="absolute right-16 bg-dark-900 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/30 whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none">
       Chat on WhatsApp
     </span>
   </a>
@@ -1259,10 +1223,95 @@
         const filter = btn.getAttribute('data-filter');
         projectItems.forEach(item => {
           const category = item.getAttribute('data-category');
-          item.style.display = (filter === 'all' || category === filter) ? 'block' : 'none';
+          const show = (filter === 'all' || category === filter);
+          item.style.display = show ? 'block' : 'none';
+          if (show) item.classList.add('visible');
         });
       });
     });
+
+    // Top Scroll Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+    });
+
+    // Typing Effect for Hero Headline
+    const typingEl = document.getElementById('typingPhrase');
+    const phrases = [
+      'modern web applications',
+      'fast Python REST APIs',
+      'scalable backend systems',
+      'responsive business sites'
+    ];
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let isDeleting = true;
+
+    function runTyping() {
+      const currentPhrase = phrases[phraseIdx];
+      if (isDeleting) {
+        charIdx--;
+        typingEl.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx <= 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(runTyping, 350);
+          return;
+        }
+        setTimeout(runTyping, 40);
+      } else {
+        charIdx++;
+        typingEl.textContent = currentPhrase.substring(0, charIdx);
+        if (charIdx >= currentPhrase.length) {
+          isDeleting = true;
+          setTimeout(runTyping, 2000);
+          return;
+        }
+        setTimeout(runTyping, 65);
+      }
+    }
+
+    if (typingEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(runTyping, 2200);
+    }
+
+    // Scroll Reveal & Skill Bar Fill Animations
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const skillSection = document.getElementById('skills');
+    let skillsAnimated = false;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    if (skillSection) {
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !skillsAnimated) {
+            skillsAnimated = true;
+            document.querySelectorAll('.skill-bar-fill').forEach((bar, index) => {
+              setTimeout(() => {
+                bar.style.width = bar.getAttribute('data-width');
+              }, index * 70);
+            });
+            skillObserver.unobserve(skillSection);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      skillObserver.observe(skillSection);
+    }
 
     // Contact Form Handler
     function handleFormSubmit(e) {
@@ -1283,5 +1332,4 @@
   </script>
 
 </body>
-
 </html>
